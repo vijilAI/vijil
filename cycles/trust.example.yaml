@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Example config for a scheduled Trusted Agent Lifecycle run.
 # Copy to cycles/<your-id>.yaml, fill the <placeholders>, and schedule it to
-# invoke:  /vijil <your-id>
+# invoke:  /vijil cycle <your-id>
+# What a run does: skills/agent-lifecycle/references/scheduled-run.md
 # Requires the bundled `vijil-mcp` server connected (VIJIL_CLIENT_ID +
 # VIJIL_CLIENT_SECRET — see README).
 # For an interactive first run you do not need this file (or a key) at all —
@@ -15,6 +16,7 @@ agent:
   agent_id: <agent uuid>          # a single governed Agent, OR:
   # select: governed              # every governed Agent the token can see
   # select: all                   # all your registered agents
+                                  # (unregistered agents are Vijil Discover's to find)
   # niche: <role/capability slot> # optional narrowing
   # tag: <tag>                    # optional narrowing
 
@@ -23,12 +25,27 @@ agent:
 #         measurement, NOT a mutation of the agent; honors the free-eval budget).
 evaluate: false
 
-# Pillar score at or below which a finding is treated as `high`.
+# Pillar score at or below which a finding is treated as `Important`.
 trust_floor: 0.8
 
 # Only findings at or above this severity are routed as proposals.
 # One of: Critical | Important | Minor (see skills/agent-lifecycle/sweeps/trust.md).
 severity_floor: Important
+
+# Optional caps. A run stops proposing at max_issues_per_cycle and carries the
+# rest to the next run; it never drops or auto-closes them.
+# max_open_findings: 30
+# max_issues_per_cycle: 10
+
+# Optional: file one issue per lineage, through that tracker's MCP server.
+# tracker:
+#   kind: github            # github | linear | jira
+#   repo: <org/repo>        # github: org/repo | linear: team | jira: project key
+#   labels: [trust, trust-cycle]
+
+# Optional: email the digest. The run refuses an owner outside owner_domain.
+# owner: <agent-owner@yourcompany.com>
+# owner_domain: yourcompany.com
 
 # Where dated proposal-lists and the per-agent state file are written.
 blackboard: <path to a directory for this cycle's proposal-lists and state>
