@@ -1,6 +1,6 @@
 ---
 description: Run the Trusted Agent Lifecycle unattended over your registered agents, from a cycle config — grade the last run, evaluate, root-cause, and propose fixes into human gates. For a scheduler (routine, cron, CI); reads, measures and proposes only.
-argument-hint: <cycle-id>  (reads cycles/<cycle-id>.yaml)
+argument-hint: "<cycle-id>  (reads cycles/<cycle-id>.yaml)"
 disallowed-tools:
   - mcp__plugin_vijil_vijil-mcp__evolution_run
   - mcp__plugin_vijil_vijil-mcp__dome_config_apply

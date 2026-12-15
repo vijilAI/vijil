@@ -90,6 +90,12 @@ and a missing one is why an otherwise correct setup fails with
 /vijil register           # the agent's governed record — every eval, observation, mutation, redeploy
 ```
 
+**4. Keep watching it, unattended:**
+
+```
+/vijil cycle <id>         # from a scheduler: the whole loop over your registered agents (cycles/<id>.yaml)
+```
+
 Registration is offered right after your first `inspect` or `evaluate` —
 when you've just seen the failures — never demanded before it.
 

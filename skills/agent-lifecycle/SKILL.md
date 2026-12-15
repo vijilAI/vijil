@@ -164,9 +164,12 @@ registered — the record id + `trust_stage`. Name any unreachable system; never
 claim a write or score you did not make.
 
 ### 6 — LEARN
-Append routed lineages to the registry record keyed by `signature`. A weakness
-recurring across the agent's runs (or, on the governance side, across agents) is
-systemic — encode a durable change. Learn emits; it does not decide.
+Append routed lineages, keyed by `signature` — to the agent's registry record
+when you run interactively, to `learn.ledger` on a scheduled run. A weakness that
+keeps recurring in one agent is that agent's problem, already routed as a
+proposal; the same signature across agents (at least `min_distinct_agents` on a
+scheduled run) is systemic, and Learn proposes a durable change for it. Learn
+emits; it does not decide.
 
 ## Cross-links
 

@@ -42,7 +42,8 @@ Read the most recent proposal-list in `blackboard` and the per-agent state
 file (below). For every proposal the last run emitted, look up its fate
 (`proposal_list` / `proposal_get`, and the tracker if one is configured).
 
-- `action_rate = (approved + applied) / proposed`, over the last run.
+- `action_rate = (approved + applied) / proposed`, over the last run. On a first
+  run, or when the last run proposed nothing, it is null — never 0.
 - **Stuck lineages:** any lineage proposed in two or more runs and still open.
 
 **Capacity adjustment.** If `action_rate < 0.70`, or any lineage is stuck, the
