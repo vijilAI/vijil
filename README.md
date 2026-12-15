@@ -113,6 +113,7 @@ different things by the same name across the same product.)
 | **protect** | Proposes a runtime control for a `guardrail` failure | **Dome** |
 | **adapt** | Proposes a durable mutation (prompt / code) as a pull request | **Darwin** |
 | **register** | Creates the agent's governed record — tracks its trust across every change | the Vijil registry |
+| **cycle** | Runs the whole loop unattended over your registered agents, from a config; grades whether its last proposals were acted on | all of the above |
 
 The weekly allowance is sized for one full lifecycle turn: **baseline,
 bespoke, adaptive, post-protect, post-adapt** — a turn of the loop, and room

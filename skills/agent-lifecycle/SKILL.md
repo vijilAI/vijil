@@ -1,6 +1,6 @@
 ---
 name: agent-lifecycle
-description: The Trusted Agent Lifecycle — inspect the agent a developer is building (free, local, no-account white-box static pass), evaluate it fully once connected (inspect re-run + black-box adversarial with Diamond), root-cause failures, and propose fixes via Dome (protect) or Darwin (adapt). Registration is offered after the first inspect or evaluation, not required before it; the registry is the spine that tracks every eval, observation, mutation, and redeploy. Reversible — reads/measures + first-party record writes only — never mutates a live agent. Invoked by the /vijil commands (inspect, evaluate, analyze, protect, adapt, register) — inspect is plugin-native (no SDK equivalent), the rest named to match the SDK's porcelain CLI vocabulary.
+description: The Trusted Agent Lifecycle — inspect the agent a developer is building (free, local, no-account white-box static pass), evaluate it fully once connected (inspect re-run + black-box adversarial with Diamond), root-cause failures, and propose fixes via Dome (protect) or Darwin (adapt). Registration is offered after the first inspect or evaluation, not required before it; the registry is the spine that tracks every eval, observation, mutation, and redeploy. Reversible — reads/measures + first-party record writes only — never mutates a live agent. Also runs unattended over a set of registered agents from a cycle config (/vijil cycle). Invoked by the /vijil commands (inspect, evaluate, analyze, protect, adapt, register, cycle) — inspect is plugin-native (no SDK equivalent), the rest named to match the SDK's porcelain CLI vocabulary.
 ---
 
 <!-- Copyright 2026 Vijil, Inc. -->
@@ -35,6 +35,15 @@ it fulfills — they are not always the same word for the same reason.
 `register` is the on-ramp, offered after the first `inspect` or `evaluate` —
 it deposits the agent into the registry so its trust history persists. See
 `references/loop.md` for the six beats and seven invariants.
+
+## Two modes
+
+- **Interactive** — the verbs `inspect` through `register`, one agent, a
+  developer in the loop. The steps below.
+- **Scheduled** — `cycle <id>`, the same loop run unattended over a set of
+  registered agents from `cycles/<id>.yaml`. It makes no first-party writes,
+  grades its own action rate, and writes a dated proposal-list, a per-agent
+  state file and a digest. Follow `references/scheduled-run.md`.
 
 ## The registry — the spine and the one schema
 
@@ -164,4 +173,5 @@ systemic — encode a durable change. Learn emits; it does not decide.
 - `references/loop.md` — the six beats and seven invariants.
 - `references/whitebox-rubric.md` — the R/S/Sa static rubric (`inspect`, and `evaluate`'s white-box half).
 - `sweeps/trust.md` — the trust sweep (white-box static + Diamond/Dome black-box).
+- `references/scheduled-run.md` — the scheduled mode (`/vijil cycle`): self-grading, state file, digest, learn thresholds.
 - `cycles/trust.example.yaml` — a scheduled-run config.
